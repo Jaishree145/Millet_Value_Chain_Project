@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Millet Chatbot</title>
+</head>
+
+<body>
+
+<h2>Millet Chatbot</h2>
+
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+
+<div id="chatOutput"></div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let response = "";
+
+    if (input.includes("ragi")) {
+        response = "Ragi price is ₹45/kg";
+    } 
+    else if (input.includes("farmer")) {
+        response = "Farmer name is Ravi";
+    } 
+    else if (input.includes("location")) {
+        response = "Location is Tamil Nadu";
+    } 
+    else {
+        response = "Sorry, I don't understand";
+    }
+
+    document.getElementById("chatOutput").innerHTML += 
+        "<p><b>You:</b> " + input + "</p>" +
+        "<p><b>Bot:</b> " + response + "</p>";
+}
+</script>
+
+</body>
+</html>

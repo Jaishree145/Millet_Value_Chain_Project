@@ -1,0 +1,22 @@
+{
+  "millets": [
+    {
+      "name": "Ragi",
+      "price": 45,
+      "location": "Tamil Nadu",
+      "farmer": "Ravi"
+    },
+    {
+      "name": "Bajra",
+      "price": 30,
+      "location": "Rajasthan",
+      "farmer": "Suresh"
+    },
+    {
+      "name": "Jowar",
+      "price": 35,
+      "location": "Karnataka",
+      "farmer": "Mahesh"
+    }
+  ]
+}
