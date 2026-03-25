@@ -1,52 +1,39 @@
 let milletData = [];
 
-// load data
-function loadData() {
-    fetch('millets.json')
-    .then(res => res.json())
-    .then(data => {
-        milletData = data.millets;
-
-        let output = "";
-
-        milletData.forEach(millet => {
-
-            // simulate real-time price
-            let livePrice = millet.price + Math.floor(Math.random() * 10);
-
-            output += `
-            <p>
-            <b>Name:</b> ${millet.name} <br>
-            <b>Price:</b> ${livePrice} ₹ <br>
-            <b>Location:</b> ${millet.location} <br>
-            <b>Farmer:</b> ${millet.farmer}
-            </p>
-            <hr>
-            `;
-        });
-
-        document.getElementById("output").innerHTML = output;
-    });
+// Function to load data and display the list
+async function loadData() {
+    const response = await fetch('millets.json');
+    const data = await response.json();
+    milletData = data; // Store data for the chatbot to use
+    
+    const listContainer = document.getElementById('millet-list');
+    if (listContainer) {
+        listContainer.innerHTML = data.map(millet => `
+            <div style="border-bottom: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                <p><strong>Name:</strong> ${millet.name}</p>
+                <p><strong>Price:</strong> ${millet.price} ₹</p>
+                <p><strong>Location:</strong> ${millet.location}</p>
+                <p><strong>Farmer:</strong> ${millet.farmer}</p>
+            </div>
+        `).join('');
+    }
 }
 
-// chatbot
-function chat() {
-    let input = document.getElementById("userInput").value.toLowerCase();
-    let reply = "Sorry, not found";
-
+// Chatbot Function
+function askChatbot() {
+    const input = document.getElementById('userInput').value.toLowerCase();
+    let reply = "Sorry, I couldn't find information on that millet.";
+    
     milletData.forEach(millet => {
         if (input.includes(millet.name.toLowerCase())) {
-            reply = `${millet.name} price is ₹${millet.price}`;
+            reply = `${millet.name} is available for ${millet.price} ₹ from ${millet.farmer} in ${millet.location}.`;
         }
     });
-
-    document.getElementById("chatOutput").innerHTML +=
-        `<p><b>You:</b> ${input}</p>
-         <p><b>Bot:</b> ${reply}</p>`;
+    
+    document.getElementById('chatOutput').innerHTML = `<p><b>Bot:</b> ${reply}</p>`;
 }
 
-// refresh every 3 seconds
-setInterval(loadData, 3000);
-
-// first load
-loadData();node
+// Initialize
+loadData();
+     
+         
